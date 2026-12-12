@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "user": {
+      "title": "User Profile",
+      "description": "Store user preferences and profile data.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "lastLogin": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profile document owned by the user."
+    }
+  }
+}
